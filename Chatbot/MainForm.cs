@@ -212,6 +212,8 @@ namespace Chatbot
             rtbSohbet.SelectionLength = 0;
             rtbSohbet.SelectionColor = renk;
             rtbSohbet.SelectionFont = new Font(rtbSohbet.Font, stil);
+            rtbSohbet.SelectionIndent = 16;      // yazılar pencere kenarına yapışmasın
+            rtbSohbet.SelectionRightIndent = 16;
             rtbSohbet.AppendText(metin);
             rtbSohbet.ScrollToCaret();
         }
