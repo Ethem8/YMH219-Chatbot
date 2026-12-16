@@ -1,0 +1,25 @@
+## Visual Studio / .NET derleme çıktıları
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+*.pdb
+*.cache
+packages/
+*.nupkg
+TestResults/
+.idea/
+*.swp
+
+## Gizli ayarlar: API anahtarı asla repoya girmez
+appsettings.Local.json
+ayarlar.json
+*.env
