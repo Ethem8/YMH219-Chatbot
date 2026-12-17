@@ -21,6 +21,7 @@ namespace Chatbot
         private Ayarlar ayarlar;
         private readonly ChatServisi chatServisi = new ChatServisi(new AnahtarsizSaglayici());
         private CancellationTokenSource iptalKaynagi;
+        private bool yuklendi; // açılışta rol seçilirken bilgi mesajı yazılmasın
 
         public MainForm()
         {
@@ -38,6 +39,7 @@ namespace Chatbot
             {
                 BilgiYaz("Henüz bir Gemini API anahtarı girilmemiş. Sağ üstteki \"Ayarlar\" butonundan ekleyin.");
             }
+            yuklendi = true;
             txtMesaj.Select();
         }
 
@@ -68,7 +70,7 @@ namespace Chatbot
         private void cmbRol_SelectedIndexChanged(object sender, EventArgs e)
         {
             chatServisi.SistemTalimati = SeciliRol.Talimat;
-            if (Visible)
+            if (yuklendi)
             {
                 BilgiYaz("Bot rolü: " + SeciliRol.Ad + ". Sonraki mesajlardan itibaren bu role göre cevap verecek.");
             }
@@ -98,6 +100,13 @@ namespace Chatbot
             }
 
             string metin = txtMesaj.Text;
+            if (metin.Trim().Equals("/temizle", StringComparison.OrdinalIgnoreCase))
+            {
+                txtMesaj.Clear();
+                YeniSohbet(onayIste: false);
+                return;
+            }
+
             try
             {
                 ChatServisi.MesajiDogrula(metin);
@@ -149,6 +158,32 @@ namespace Chatbot
             }
         }
 
+        private void btnYeniSohbet_Click(object sender, EventArgs e)
+        {
+            YeniSohbet(onayIste: true);
+        }
+
+        /// <summary>Konuşma geçmişini siler; bot önceki mesajları artık hatırlamaz.</summary>
+        private void YeniSohbet(bool onayIste)
+        {
+            if (chatServisi.Gecmis.Count > 0 && onayIste)
+            {
+                DialogResult cevap = MessageBox.Show(this,
+                    "Bu sohbetteki " + chatServisi.Gecmis.Count + " mesaj silinecek ve bot önceki konuşmayı unutacak. Devam edilsin mi?",
+                    "Yeni sohbet", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                {
+                    return;
+                }
+            }
+
+            chatServisi.GecmisiTemizle();
+            rtbSohbet.Clear();
+            BilgiYaz("Yeni sohbet başladı. Geçmiş temizlendi.");
+            DurumYaz("Geçmiş temizlendi", false);
+            txtMesaj.Select();
+        }
+
         private void btnIptal_Click(object sender, EventArgs e)
         {
             iptalKaynagi?.Cancel();
@@ -183,6 +218,7 @@ namespace Chatbot
             btnIptal.Enabled = bekleniyor;
             btnAyarlar.Enabled = !bekleniyor;
             cmbRol.Enabled = !bekleniyor;
+            btnYeniSohbet.Enabled = !bekleniyor;
             prgBekleniyor.Visible = bekleniyor;
             if (bekleniyor)
             {

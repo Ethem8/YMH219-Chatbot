@@ -17,6 +17,8 @@ namespace Chatbot
         {
             araclar = new System.Windows.Forms.ToolStrip();
             btnAyarlar = new System.Windows.Forms.ToolStripButton();
+            btnYeniSohbet = new System.Windows.Forms.ToolStripButton();
+            ayirici1 = new System.Windows.Forms.ToolStripSeparator();
             lblRol = new System.Windows.Forms.ToolStripLabel();
             cmbRol = new System.Windows.Forms.ToolStripComboBox();
             rtbSohbet = new System.Windows.Forms.RichTextBox();
@@ -37,12 +39,23 @@ namespace Chatbot
             // araclar
             //
             araclar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { lblRol, cmbRol, btnAyarlar });
+            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnYeniSohbet, ayirici1, lblRol, cmbRol, btnAyarlar });
             araclar.Location = new System.Drawing.Point(0, 0);
             araclar.Name = "araclar";
             araclar.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
             araclar.Size = new System.Drawing.Size(900, 27);
             araclar.TabIndex = 0;
+            //
+            // btnYeniSohbet
+            //
+            btnYeniSohbet.Name = "btnYeniSohbet";
+            btnYeniSohbet.Text = "＋ Yeni sohbet";
+            btnYeniSohbet.ToolTipText = "Geçmişi temizler (sohbet kutusuna /temizle yazmak da aynı işi yapar)";
+            btnYeniSohbet.Click += btnYeniSohbet_Click;
+            //
+            // ayirici1
+            //
+            ayirici1.Name = "ayirici1";
             //
             // lblRol
             //
@@ -142,9 +155,9 @@ namespace Chatbot
             lblIpucu.ForeColor = System.Drawing.Color.DimGray;
             lblIpucu.Location = new System.Drawing.Point(12, 94);
             lblIpucu.Name = "lblIpucu";
-            lblIpucu.Size = new System.Drawing.Size(260, 15);
+            lblIpucu.Size = new System.Drawing.Size(340, 15);
             lblIpucu.TabIndex = 3;
-            lblIpucu.Text = "Enter: gönder · Shift+Enter: yeni satır";
+            lblIpucu.Text = "Enter: gönder · Shift+Enter: yeni satır · /temizle: geçmişi sil";
             //
             // durumCubugu
             //
@@ -204,6 +217,8 @@ namespace Chatbot
 
         private System.Windows.Forms.ToolStrip araclar;
         private System.Windows.Forms.ToolStripButton btnAyarlar;
+        private System.Windows.Forms.ToolStripButton btnYeniSohbet;
+        private System.Windows.Forms.ToolStripSeparator ayirici1;
         private System.Windows.Forms.ToolStripLabel lblRol;
         private System.Windows.Forms.ToolStripComboBox cmbRol;
         private System.Windows.Forms.RichTextBox rtbSohbet;

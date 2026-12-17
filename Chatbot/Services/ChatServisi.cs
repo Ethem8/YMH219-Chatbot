@@ -79,7 +79,26 @@ namespace Chatbot.Services
 
         public void GecmisiTemizle()
         {
+            if (MesgulMu)
+            {
+                throw new ChatHatasi("Yanıt beklenirken geçmiş temizlenemez.");
+            }
             gecmis.Clear();
+        }
+
+        /// <summary>Kayıtlı bir sohbeti geri yükler; mevcut geçmişin yerini alır ve sohbet kaldığı yerden sürer.</summary>
+        public void GecmisiYukle(IEnumerable<Mesaj> mesajlar)
+        {
+            if (mesajlar == null)
+            {
+                throw new ArgumentNullException(nameof(mesajlar));
+            }
+            if (MesgulMu)
+            {
+                throw new ChatHatasi("Yanıt beklenirken sohbet yüklenemez.");
+            }
+            gecmis.Clear();
+            gecmis.AddRange(mesajlar.OrderBy(m => m.Zaman));
         }
 
         public static void MesajiDogrula(string metin)
