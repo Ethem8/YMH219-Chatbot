@@ -87,9 +87,9 @@ Aşağıdaki durumlarda uygulama kapanmaz. Sohbet alanında kırmızı, anlaşı
 
 ## Ekran görüntüleri
 
-| Sohbet (bağlam korunuyor) |
-|---|
-| ![Sohbet](screenshots/sohbet.png) |
+| Sohbet (bağlam korunuyor) | İnternet yokken hata mesajı |
+|---|---|
+| ![Sohbet](screenshots/sohbet.png) | ![Hata](screenshots/hata.png) |
 
 ## Bilinen sınırlamalar / geliştirme notları
 
