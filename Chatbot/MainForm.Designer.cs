@@ -18,6 +18,8 @@ namespace Chatbot
             araclar = new System.Windows.Forms.ToolStrip();
             btnAyarlar = new System.Windows.Forms.ToolStripButton();
             btnYeniSohbet = new System.Windows.Forms.ToolStripButton();
+            btnAc = new System.Windows.Forms.ToolStripButton();
+            btnKaydet = new System.Windows.Forms.ToolStripButton();
             ayirici1 = new System.Windows.Forms.ToolStripSeparator();
             lblRol = new System.Windows.Forms.ToolStripLabel();
             cmbRol = new System.Windows.Forms.ToolStripComboBox();
@@ -39,7 +41,7 @@ namespace Chatbot
             // araclar
             //
             araclar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnYeniSohbet, ayirici1, lblRol, cmbRol, btnAyarlar });
+            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnYeniSohbet, btnAc, btnKaydet, ayirici1, lblRol, cmbRol, btnAyarlar });
             araclar.Location = new System.Drawing.Point(0, 0);
             araclar.Name = "araclar";
             araclar.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
@@ -52,6 +54,20 @@ namespace Chatbot
             btnYeniSohbet.Text = "＋ Yeni sohbet";
             btnYeniSohbet.ToolTipText = "Geçmişi temizler (sohbet kutusuna /temizle yazmak da aynı işi yapar)";
             btnYeniSohbet.Click += btnYeniSohbet_Click;
+            //
+            // btnAc
+            //
+            btnAc.Name = "btnAc";
+            btnAc.Text = "📂 Aç";
+            btnAc.ToolTipText = "Kayıtlı bir sohbeti açıp devam et";
+            btnAc.Click += btnAc_Click;
+            //
+            // btnKaydet
+            //
+            btnKaydet.Name = "btnKaydet";
+            btnKaydet.Text = "💾 Kaydet";
+            btnKaydet.ToolTipText = "Sohbeti .json (tekrar açılabilir) veya .txt olarak kaydet";
+            btnKaydet.Click += btnKaydet_Click;
             //
             // ayirici1
             //
@@ -219,6 +235,8 @@ namespace Chatbot
         private System.Windows.Forms.ToolStripButton btnAyarlar;
         private System.Windows.Forms.ToolStripButton btnYeniSohbet;
         private System.Windows.Forms.ToolStripSeparator ayirici1;
+        private System.Windows.Forms.ToolStripButton btnAc;
+        private System.Windows.Forms.ToolStripButton btnKaydet;
         private System.Windows.Forms.ToolStripLabel lblRol;
         private System.Windows.Forms.ToolStripComboBox cmbRol;
         private System.Windows.Forms.RichTextBox rtbSohbet;

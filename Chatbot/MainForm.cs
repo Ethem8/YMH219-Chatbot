@@ -184,6 +184,78 @@ namespace Chatbot
             txtMesaj.Select();
         }
 
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            if (chatServisi.Gecmis.Count == 0)
+            {
+                DurumYaz("Kaydedilecek mesaj yok.", true);
+                return;
+            }
+
+            using (var pencere = new SaveFileDialog())
+            {
+                pencere.Title = "Sohbeti kaydet";
+                pencere.Filter = "Sohbet dosyası (*.json)|*.json|Metin dosyası (*.txt)|*.txt";
+                pencere.FileName = "sohbet_" + DateTime.Now.ToString("yyyyMMdd_HHmm");
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    SohbetDeposu.Kaydet(pencere.FileName, chatServisi.Gecmis, SeciliRol.Ad);
+                    DurumYaz("Sohbet kaydedildi: " + pencere.FileName, false);
+                }
+                catch (ChatHatasi ex)
+                {
+                    HataYaz(ex.Message);
+                }
+            }
+        }
+
+        private void btnAc_Click(object sender, EventArgs e)
+        {
+            using (var pencere = new OpenFileDialog())
+            {
+                pencere.Title = "Kayıtlı sohbeti aç";
+                pencere.Filter = "Sohbet dosyası (*.json)|*.json";
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    SohbetKaydi kayit = SohbetDeposu.Yukle(pencere.FileName);
+                    chatServisi.GecmisiYukle(kayit.MesajlariOlustur());
+
+                    // Kayıttaki rol hazır rollerden biriyse onu da seç.
+                    for (int i = 0; i < cmbRol.Items.Count; i++)
+                    {
+                        if (cmbRol.Items[i] is BotRolu rol && rol.Ad == kayit.Rol)
+                        {
+                            yuklendi = false;
+                            cmbRol.SelectedIndex = i;
+                            yuklendi = true;
+                        }
+                    }
+
+                    rtbSohbet.Clear();
+                    BilgiYaz("Kayıtlı sohbet açıldı (" + kayit.KayitZamani.ToString("dd.MM.yyyy HH:mm") + "). Kaldığınız yerden devam edebilirsiniz.");
+                    foreach (Mesaj mesaj in chatServisi.Gecmis)
+                    {
+                        MesajYaz(mesaj);
+                    }
+                    DurumYaz(chatServisi.Gecmis.Count + " mesaj yüklendi", false);
+                }
+                catch (ChatHatasi ex)
+                {
+                    HataYaz(ex.Message);
+                }
+            }
+        }
+
         private void btnIptal_Click(object sender, EventArgs e)
         {
             iptalKaynagi?.Cancel();
@@ -219,6 +291,8 @@ namespace Chatbot
             btnAyarlar.Enabled = !bekleniyor;
             cmbRol.Enabled = !bekleniyor;
             btnYeniSohbet.Enabled = !bekleniyor;
+            btnAc.Enabled = !bekleniyor;
+            btnKaydet.Enabled = !bekleniyor;
             prgBekleniyor.Visible = bekleniyor;
             if (bekleniyor)
             {
