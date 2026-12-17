@@ -17,6 +17,8 @@ namespace Chatbot
         {
             araclar = new System.Windows.Forms.ToolStrip();
             btnAyarlar = new System.Windows.Forms.ToolStripButton();
+            lblRol = new System.Windows.Forms.ToolStripLabel();
+            cmbRol = new System.Windows.Forms.ToolStripComboBox();
             rtbSohbet = new System.Windows.Forms.RichTextBox();
             pnlAlt = new System.Windows.Forms.Panel();
             txtMesaj = new System.Windows.Forms.TextBox();
@@ -35,12 +37,25 @@ namespace Chatbot
             // araclar
             //
             araclar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { btnAyarlar });
+            araclar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { lblRol, cmbRol, btnAyarlar });
             araclar.Location = new System.Drawing.Point(0, 0);
             araclar.Name = "araclar";
             araclar.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
             araclar.Size = new System.Drawing.Size(900, 27);
             araclar.TabIndex = 0;
+            //
+            // lblRol
+            //
+            lblRol.Name = "lblRol";
+            lblRol.Text = "Bot rolü:";
+            //
+            // cmbRol
+            //
+            cmbRol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cmbRol.Name = "cmbRol";
+            cmbRol.Size = new System.Drawing.Size(180, 23);
+            cmbRol.ToolTipText = "Botun nasıl davranacağını seçin (sistem talimatı)";
+            cmbRol.SelectedIndexChanged += cmbRol_SelectedIndexChanged;
             //
             // btnAyarlar
             //
@@ -189,6 +204,8 @@ namespace Chatbot
 
         private System.Windows.Forms.ToolStrip araclar;
         private System.Windows.Forms.ToolStripButton btnAyarlar;
+        private System.Windows.Forms.ToolStripLabel lblRol;
+        private System.Windows.Forms.ToolStripComboBox cmbRol;
         private System.Windows.Forms.RichTextBox rtbSohbet;
         private System.Windows.Forms.Panel pnlAlt;
         private System.Windows.Forms.TextBox txtMesaj;

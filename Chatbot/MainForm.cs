@@ -19,7 +19,7 @@ namespace Chatbot
         private static readonly Color HataRengi = Color.FromArgb(185, 28, 28);
 
         private Ayarlar ayarlar;
-        private ChatServisi chatServisi; // anahtar yoksa null; ayarlardan girilince oluşturulur
+        private readonly ChatServisi chatServisi = new ChatServisi(new AnahtarsizSaglayici());
         private CancellationTokenSource iptalKaynagi;
 
         public MainForm()
@@ -31,35 +31,48 @@ namespace Chatbot
         {
             ayarlar = Ayarlar.Yukle();
             ServisiHazirla();
+            RolleriDoldur();
 
             BilgiYaz("Merhaba! Bir mesaj yazıp Enter'a basın. Bot konuşmanın önceki kısmını hatırlar.");
-            if (chatServisi == null)
+            if (!ayarlar.AnahtarVarMi)
             {
                 BilgiYaz("Henüz bir Gemini API anahtarı girilmemiş. Sağ üstteki \"Ayarlar\" butonundan ekleyin.");
             }
             txtMesaj.Select();
         }
 
-        /// <summary>Ayarlara göre sağlayıcıyı oluşturur. Geçmiş korunur, yalnızca model değişir.</summary>
+        /// <summary>Ayarlara göre sağlayıcıyı seçer (çok biçimlilik). Geçmiş korunur, yalnızca model değişir.</summary>
         private void ServisiHazirla()
         {
-            if (!ayarlar.AnahtarVarMi)
-            {
-                chatServisi = null;
-                lblModel.Text = "Model: (anahtar yok)";
-                return;
-            }
+            chatServisi.Saglayici = ayarlar.AnahtarVarMi
+                ? new GeminiSaglayici(ayarlar.ApiAnahtari, ayarlar.Model)
+                : new AnahtarsizSaglayici();
+            lblModel.Text = "Model: " + chatServisi.Saglayici.Ad;
+        }
 
-            var saglayici = new GeminiSaglayici(ayarlar.ApiAnahtari, ayarlar.Model);
-            if (chatServisi == null)
+        private void RolleriDoldur()
+        {
+            cmbRol.Items.Clear();
+            foreach (BotRolu rol in BotRolu.HazirRoller)
             {
-                chatServisi = new ChatServisi(saglayici);
+                cmbRol.Items.Add(rol);
             }
-            else
+            cmbRol.SelectedIndex = 0;
+        }
+
+        private BotRolu SeciliRol
+        {
+            get { return cmbRol.SelectedItem as BotRolu ?? BotRolu.HazirRoller[0]; }
+        }
+
+        private void cmbRol_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            chatServisi.SistemTalimati = SeciliRol.Talimat;
+            if (Visible)
             {
-                chatServisi.Saglayici = saglayici;
+                BilgiYaz("Bot rolü: " + SeciliRol.Ad + ". Sonraki mesajlardan itibaren bu role göre cevap verecek.");
             }
-            lblModel.Text = "Model: " + saglayici.Ad;
+            txtMesaj.Select();
         }
 
         private async void btnGonder_Click(object sender, EventArgs e)
@@ -92,12 +105,6 @@ namespace Chatbot
             catch (ChatHatasi ex)
             {
                 DurumYaz(ex.Message, true);
-                return;
-            }
-
-            if (chatServisi == null)
-            {
-                HataYaz("Gemini API anahtarı girilmemiş. \"Ayarlar\" butonundan anahtarınızı ekleyin.");
                 return;
             }
 
@@ -167,7 +174,7 @@ namespace Chatbot
             }
 
             ServisiHazirla();
-            BilgiYaz(chatServisi == null ? "Ayarlar kaydedildi (anahtar yok)." : "Ayarlar kaydedildi. Kullanılan model: " + chatServisi.Saglayici.Ad);
+            BilgiYaz("Ayarlar kaydedildi. Kullanılan model: " + chatServisi.Saglayici.Ad);
         }
 
         private void BeklemeModu(bool bekleniyor)
@@ -175,6 +182,7 @@ namespace Chatbot
             btnGonder.Enabled = !bekleniyor;
             btnIptal.Enabled = bekleniyor;
             btnAyarlar.Enabled = !bekleniyor;
+            cmbRol.Enabled = !bekleniyor;
             prgBekleniyor.Visible = bekleniyor;
             if (bekleniyor)
             {
